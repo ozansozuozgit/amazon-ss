@@ -1,0 +1,33 @@
+#sns-cancel-ui {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2147483647;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+#sns-cancel-ui .sns-card {
+  background: #111;
+  color: #fff;
+  padding: 10px;
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgba(0,0,0,.25);
+  min-width: 240px;
+}
+#sns-cancel-ui .sns-row { display: flex; gap: 8px; margin-bottom: 8px; }
+#sns-cancel-ui button { padding: 8px 10px; border: 0; border-radius: 8px; cursor: pointer; }
+#sns-cancel-ui button.danger { background: #b91c1c; color: #fff; }
+#sns-cancel-ui button:not(.danger) { background: #444; color: #fff; }
+#sns-cancel-ui select { margin-left: 6px; }
+
+.sns-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 2147483645;
+}
+.sns-panel {
+  position: fixed; inset: 10% 10% auto auto; bottom: 10%;
+  background: #fff; color: #111; border-radius: 12px; padding: 14px; z-index: 2147483646;
+  width: 80%; overflow: auto;
+}
+.sns-list { display: grid; gap: 6px; }
+.sns-rowline { display: flex; gap: 8px; align-items: center; font-size: 12px; }
+.sns-actions { margin-top: 10px; display: flex; gap: 8px; }
+

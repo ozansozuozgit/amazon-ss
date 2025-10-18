@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Amazon S&S — Cancel All (Yours)",
+  "version": "1.0.0",
+  "description": "Collect all Subscribe & Save items and cancel them automatically, using your current logged-in session.",
+  "icons": {
+    "16": "icons/16.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": { "default_title": "Amazon S&S Cancel" },
+  "permissions": ["storage", "tabs", "scripting", "notifications"],
+  "host_permissions": ["https://www.amazon.com/*"],
+  "background": {
+    "service_worker": "bg.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.com/gp/subscribe-and-save/manager/viewsubscriptions*",
+        "https://www.amazon.com/auto-deliveries/subscriptionList*",
+        "https://www.amazon.com/*/subscription*",
+        "https://www.amazon.com/*/subscriptions*"
+      ],
+      "js": ["utils.js", "content_manager.js"],
+      "css": ["css.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.amazon.com/*"],
+      "js": ["utils.js", "content_cancel.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_ui": { "page": "options.html", "open_in_tab": false }
+}
